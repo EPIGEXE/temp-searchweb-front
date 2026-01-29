@@ -1,0 +1,71 @@
+'use client'
+
+import { useState } from 'react'
+
+import { Folder } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+
+interface FolderCreateModalProps {
+    open: boolean
+    onOpenChange: (open: boolean) => void
+    onSubmit: (name: string) => void
+}
+
+export function FolderCreateModal({ open, onOpenChange, onSubmit }: FolderCreateModalProps) {
+    const [name, setName] = useState('')
+
+    const handleSubmit = () => {
+        if (name.trim()) {
+            onSubmit(name.trim())
+            setName('')
+            onOpenChange(false)
+        }
+    }
+
+    return (
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent className="sm:max-w-[400px]">
+                <DialogHeader>
+                    <div className="flex items-center gap-3">
+                        <div className="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-lg">
+                            <Folder className="text-primary h-5 w-5" />
+                        </div>
+                        <div>
+                            <DialogTitle>새 폴더</DialogTitle>
+                            <DialogDescription>링크를 정리할 새 폴더를 만듭니다</DialogDescription>
+                        </div>
+                    </div>
+                </DialogHeader>
+                <div className="py-4">
+                    <label className="text-sm font-medium">폴더 이름</label>
+                    <Input
+                        className="mt-2"
+                        placeholder="폴더 이름을 입력하세요"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+                        autoFocus
+                    />
+                </div>
+                <DialogFooter>
+                    <Button variant="outline" onClick={() => onOpenChange(false)}>
+                        취소
+                    </Button>
+                    <Button onClick={handleSubmit} disabled={!name.trim()}>
+                        만들기
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    )
+}

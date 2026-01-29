@@ -2,27 +2,23 @@
 
 import { type ReactNode, useEffect, useState } from 'react'
 
-interface MswProviderProps {
-  children: ReactNode
-}
+export function MswProvider({ children }: { children: ReactNode }) {
+    const [isReady, setIsReady] = useState(false)
 
-export function MswProvider({ children }: MswProviderProps) {
-  const [isReady, setIsReady] = useState(false)
+    useEffect(() => {
+        async function initMsw() {
+            if (process.env.NODE_ENV === 'development') {
+                const { initMocks } = await import('@/mocks')
+                await initMocks()
+            }
+            setIsReady(true)
+        }
+        initMsw()
+    }, [])
 
-  useEffect(() => {
-    async function init() {
-      if (process.env.NODE_ENV === 'development') {
-        const { initMocks } = await import('@/mocks')
-        await initMocks()
-      }
-      setIsReady(true)
+    if (!isReady) {
+        return null
     }
-    init()
-  }, [])
 
-  if (!isReady) {
-    return null
-  }
-
-  return <>{children}</>
+    return <>{children}</>
 }

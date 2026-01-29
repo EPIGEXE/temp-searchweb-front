@@ -3,9 +3,30 @@ import { HttpResponse, http } from 'msw'
 import type { Folder } from '@/types'
 
 let folders: Folder[] = [
-    { id: '1', name: 'Folder 1', description: '첫 번째 폴더입니다', isPublic: true, userId: '1', createdAt: '2026-01-20' },
-    { id: '2', name: 'Folder 2', description: '두 번째 폴더입니다', isPublic: false, userId: '1', createdAt: '2026-01-21' },
-    { id: '3', name: 'Folder 3', description: '세 번째 폴더입니다', isPublic: true, userId: '1', createdAt: '2026-01-22' },
+    {
+        id: '1',
+        name: 'Folder 1',
+        description: '첫 번째 폴더입니다',
+        isPublic: true,
+        userId: '1',
+        createdAt: '2026-01-20',
+    },
+    {
+        id: '2',
+        name: 'Folder 2',
+        description: '두 번째 폴더입니다',
+        isPublic: false,
+        userId: '1',
+        createdAt: '2026-01-21',
+    },
+    {
+        id: '3',
+        name: 'Folder 3',
+        description: '세 번째 폴더입니다',
+        isPublic: true,
+        userId: '1',
+        createdAt: '2026-01-22',
+    },
     { id: '4', name: 'Folder 4', description: '', isPublic: false, userId: '1', createdAt: '2026-01-23' },
     { id: '5', name: 'Folder 5', description: '', isPublic: true, userId: '1', createdAt: '2026-01-24' },
     { id: '6', name: 'Folder 6', description: '', isPublic: false, userId: '1', createdAt: '2026-01-25' },
